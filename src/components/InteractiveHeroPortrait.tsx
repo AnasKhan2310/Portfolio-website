@@ -273,36 +273,36 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
         </h1>
 
         {/* Supporting Text */}
-        <p className="text-neutral-300 text-base sm:text-lg md:text-xl font-normal max-w-3xl mx-auto leading-relaxed mb-8 sm:mb-10">
-          I build data analytics dashboards, machine learning models, and practical AI applications that help businesses understand data, solve problems, and make better decisions.
+        <p className="text-neutral-400 text-sm sm:text-base md:text-lg font-normal max-w-2xl mx-auto leading-relaxed mb-8">
+          Data analytics dashboards, machine learning models, and practical AI apps.
         </p>
 
         {/* 3 Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <a
             href="#projects"
-            className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-sm sm:text-base font-display font-bold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all shadow-[0_0_25px_rgba(255,77,0,0.4)] hover:shadow-[0_0_30px_rgba(255,77,0,0.55)] flex items-center gap-2.5 cursor-pointer"
+            className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-sm sm:text-base font-display font-bold px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl transition-all shadow-[0_0_25px_rgba(255,77,0,0.4)] hover:shadow-[0_0_30px_rgba(255,77,0,0.55)] flex items-center gap-2 cursor-pointer"
           >
-            <span>View My Projects</span>
-            <ArrowDown size={16} className="animate-bounce" />
+            <span>View Projects</span>
+            <ArrowDown size={16} />
           </a>
 
           <a
             href="#contact"
-            className="bg-[#121212] hover:bg-[#1A1A1A] text-white border border-[#2E2E2E] hover:border-neutral-400 text-sm sm:text-base font-display font-semibold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all flex items-center gap-2.5 cursor-pointer group"
+            className="bg-[#121212] hover:bg-[#1A1A1A] text-white border border-[#2E2E2E] hover:border-neutral-400 text-sm sm:text-base font-display font-semibold px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
           >
-            <span>Let's Work Together</span>
-            <ArrowUpRight size={17} className="text-[#FF4D00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <span>Let's Talk</span>
+            <ArrowUpRight size={16} className="text-[#FF4D00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
 
           {onOpenResume && (
             <button
               type="button"
               onClick={onOpenResume}
-              className="bg-[#141414] hover:bg-[#1C1C1C] text-neutral-300 hover:text-white border border-[#262626] hover:border-neutral-500 text-sm sm:text-base font-display font-medium px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
+              className="bg-[#141414] hover:bg-[#1C1C1C] text-neutral-300 hover:text-white border border-[#262626] hover:border-neutral-500 text-sm sm:text-base font-display font-medium px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
             >
-              <Download size={16} className="text-[#FF4D00] group-hover:scale-110 transition-transform" />
-              <span>Download Resume</span>
+              <Download size={16} className="text-[#FF4D00]" />
+              <span>Resume</span>
             </button>
           )}
         </div>

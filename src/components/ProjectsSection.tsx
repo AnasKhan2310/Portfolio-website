@@ -23,10 +23,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-block bg-[#FF4D00]/10 border border-[#FF4D00]/25 text-[#FF4D00] text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-2.5">
-            PORTFOLIO
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] mb-2.5">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] mb-3">
             Featured Projects & Real Solutions
           </h2>
           <div className="w-10 h-0.5 bg-[#FF4D00] mx-auto" />

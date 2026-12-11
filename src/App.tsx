@@ -8,7 +8,6 @@ import { ProcessSection } from './components/ProcessSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TechStackSection } from './components/TechStackSection';
 import NetworkBackground from './components/NetworkBackground';
-import TerminalTyping from './components/TerminalTyping';
 import InteractiveHeroPortrait from './components/InteractiveHeroPortrait';
 import { ProjectItem } from './data/projectsData';
 import { ANAS_CHATBOT_SYSTEM_INSTRUCTION } from './data/chatbotKnowledge';
@@ -20,10 +19,7 @@ import {
   Linkedin, 
   Mail, 
   Menu,
-  Phone, 
-  BarChart3,
-  Brain,
-  Layers
+  Phone
 } from 'lucide-react';
 
 interface ChatMessage {
@@ -176,28 +172,24 @@ export default function App() {
       <header className="relative z-40 w-full max-w-7xl mx-auto pt-3 sm:pt-6 px-3 sm:px-6 lg:px-8">
         <nav className="flex items-center justify-between py-2.5 sm:py-3 px-3 sm:px-6 bg-[#111111] border border-[#222222] rounded-xl shadow-lg">
           
-          {/* Brand Logo - Coder with orange triple-bar + Muhammad Anas Khan */}
-          <a href="#hero" className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer">
+          {/* Brand Logo */}
+          <a href="#hero" className="flex items-center gap-2.5 group cursor-pointer whitespace-nowrap shrink-0">
             <div className="flex items-center text-xl sm:text-2xl font-black text-white font-display tracking-tight">
               <span>Cod</span>
               <span className="text-[#FF4D00] font-black text-2xl sm:text-3xl leading-none inline-block mx-0.5 tracking-tighter">≡</span>
               <span>r</span>
             </div>
-            <div className="h-4 w-[1px] bg-[#333333] hidden sm:block" />
-            <span className="hidden sm:inline-block text-xs sm:text-[13px] font-bold text-white tracking-normal whitespace-nowrap">
-              Muhammad Anas Khan
-            </span>
           </a>
 
           {/* Center Navigation Links */}
-          <div className="hidden md:flex items-center gap-1.5 lg:gap-2">
+          <div className="hidden md:flex items-center gap-6">
             <a
               href="#hero"
               onClick={() => setActiveNav('hero')}
-              className={`text-xs sm:text-[13px] font-bold px-4 py-1.5 rounded-lg transition-all ${
+              className={`text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                 activeNav === 'hero'
-                  ? 'bg-[#FF4D00] text-white shadow-sm'
-                  : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                  ? 'text-[#FF4D00] font-semibold'
+                  : 'text-neutral-300 hover:text-white'
               }`}
             >
               Home
@@ -206,9 +198,9 @@ export default function App() {
             <a
               href="#solutions"
               onClick={() => setActiveNav('solutions')}
-              className={`text-xs sm:text-[13px] font-medium px-3.5 py-1.5 rounded-lg transition-colors ${
+              className={`text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                 activeNav === 'solutions'
-                  ? 'bg-[#FF4D00] text-white font-bold'
+                  ? 'text-[#FF4D00] font-semibold'
                   : 'text-neutral-300 hover:text-white'
               }`}
             >
@@ -218,43 +210,36 @@ export default function App() {
             <a
               href="#projects"
               onClick={() => setActiveNav('projects')}
-              className={`text-xs sm:text-[13px] font-medium px-3.5 py-1.5 rounded-lg transition-colors ${
+              className={`text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                 activeNav === 'projects'
-                  ? 'bg-[#FF4D00] text-white font-bold'
+                  ? 'text-[#FF4D00] font-semibold'
                   : 'text-neutral-300 hover:text-white'
               }`}
             >
-              Featured Projects
+              Projects
             </a>
 
             <a
               href="#about"
               onClick={() => setActiveNav('about')}
-              className={`text-xs sm:text-[13px] font-medium px-3.5 py-1.5 rounded-lg transition-colors ${
+              className={`text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                 activeNav === 'about'
-                  ? 'bg-[#FF4D00] text-white font-bold'
+                  ? 'text-[#FF4D00] font-semibold'
                   : 'text-neutral-300 hover:text-white'
               }`}
             >
               About
             </a>
-
-            <a
-              href="#contact"
-              onClick={() => setActiveNav('contact')}
-              className="border border-white/90 hover:border-white text-white hover:bg-white/10 text-xs sm:text-[13px] font-medium px-4 py-1.5 rounded-lg transition-all"
-            >
-              Contact
-            </a>
           </div>
 
           {/* Right Action Button - LET'S TALK */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
               href="#contact"
-              className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs sm:text-[13px] font-black uppercase tracking-wider px-4 sm:px-5 py-2 rounded-lg transition-all shadow-[0_0_15px_rgba(255,77,0,0.35)] cursor-pointer"
+              onClick={() => setActiveNav('contact')}
+              className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs sm:text-[13px] font-bold px-4 sm:px-5 py-2 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
-              LET'S TALK
+              Let's Talk
             </a>
 
             {/* Mobile menu hamburger toggle */}
@@ -278,7 +263,7 @@ export default function App() {
             {[
               { id: 'hero', label: 'Home', href: '#hero' },
               { id: 'solutions', label: 'Solutions', href: '#solutions' },
-              { id: 'projects', label: 'Featured Projects', href: '#projects' },
+              { id: 'projects', label: 'Projects', href: '#projects' },
               { id: 'about', label: 'About', href: '#about' },
               { id: 'contact', label: 'Contact', href: '#contact' }
             ].map((item) => (
@@ -308,77 +293,12 @@ export default function App() {
       <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10 overflow-x-hidden">
         
         {/* ========================================================================= */}
-        {/* HERO SECTION: Repositioned for AI & Data Solutions for E-commerce & SaaS */}
+        {/* HERO SECTION */}
         {/* ========================================================================= */}
-        {/* ========================================================================= */}
-        {/* HERO SECTION: Exact Reference 1 & 2 Editorial Studio Layout */}
-        {/* ========================================================================= */}
-        <section id="hero" className="relative pt-4 sm:pt-6 pb-12 lg:pb-16">
-          
-          {/* Centerpiece Visual & Editorial Typography */}
+        <section id="hero" className="relative pt-4 sm:pt-6 pb-8 lg:pb-12">
           <div className="relative z-10 w-full flex flex-col items-center justify-center">
             <InteractiveHeroPortrait onOpenResume={() => setIsResumeModalOpen(true)} />
           </div>
-
-          {/* 3 Core Pillars + Supporting Automation Pill */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-4 sm:mt-6">
-            <span className="bg-[#141414] text-white border border-[#2C2C2C] text-xs font-mono px-3.5 py-1.5 rounded-md flex items-center gap-1.5 shadow-sm">
-              <BarChart3 size={13} className="text-[#FF4D00]" />
-              Data Analytics & BI
-            </span>
-            <span className="text-neutral-600 font-mono">→</span>
-            <span className="bg-[#141414] text-white border border-[#2C2C2C] text-xs font-mono px-3.5 py-1.5 rounded-md flex items-center gap-1.5 shadow-sm">
-              <Brain size={13} className="text-[#FF4D00]" />
-              Machine Learning & Prediction
-            </span>
-            <span className="text-neutral-600 font-mono">→</span>
-            <span className="bg-[#141414] text-white border border-[#2C2C2C] text-xs font-mono px-3.5 py-1.5 rounded-md flex items-center gap-1.5 shadow-sm">
-              <Layers size={13} className="text-[#FF4D00]" />
-              AI Applications & SaaS
-            </span>
-            <span className="text-neutral-600 font-mono">|</span>
-            <span className="bg-[#141414] text-neutral-400 border border-[#242424] text-[11px] font-mono px-2.5 py-1.5 rounded-md">
-              + Automation
-            </span>
-          </div>
-
-          {/* Grounded & Honest Metric / Capability Pillars */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mt-10 sm:mt-16">
-            
-            <div className="bg-[#121212] border border-[#222222] hover:border-[#333333] p-4 sm:p-6 rounded-xl text-center flex flex-col justify-center items-center transition-all">
-              <span className="text-xl sm:text-3xl font-extrabold text-[#FF4D00] font-display tracking-[-0.02em]">
-                03
-              </span>
-              <span className="text-[11px] sm:text-xs text-neutral-300 font-medium tracking-wide mt-1">Featured Solutions</span>
-              <span className="text-[10px] text-neutral-500 font-mono mt-0.5">SaaS • AI Document • BI</span>
-            </div>
-
-            <div className="bg-[#121212] border border-[#222222] hover:border-[#333333] p-4 sm:p-6 rounded-xl text-center flex flex-col justify-center items-center transition-all">
-              <span className="text-xl sm:text-2xl font-extrabold text-white font-display tracking-[-0.02em]">
-                Cross-Industry
-              </span>
-              <span className="text-[11px] sm:text-xs text-neutral-300 font-medium tracking-wide mt-1">Client Solutions</span>
-              <span className="text-[10px] text-[#FF4D00] font-mono mt-0.5">Fintech • Health • Ops • SaaS</span>
-            </div>
-
-            <div className="bg-[#121212] border border-[#222222] hover:border-[#333333] p-4 sm:p-6 rounded-xl text-center flex flex-col justify-center items-center transition-all">
-              <span className="text-xl sm:text-2xl font-extrabold text-white font-display tracking-[-0.02em]">
-                Python & SQL
-              </span>
-              <span className="text-[11px] sm:text-xs text-neutral-300 font-medium tracking-wide mt-1">Core Tech Stack</span>
-              <span className="text-[10px] text-[#FF4D00] font-mono mt-0.5">Scikit-learn • FastAPI • Next.js</span>
-            </div>
-
-            <div className="bg-[#121212] border border-[#222222] hover:border-[#333333] p-4 sm:p-6 rounded-xl text-center flex flex-col justify-center items-center transition-all">
-              <span className="text-xl sm:text-2xl font-extrabold text-white font-display tracking-[-0.02em]">
-                Bachelor's
-              </span>
-              <span className="text-[11px] sm:text-xs text-neutral-400 font-medium tracking-wide mt-1">Computer Science</span>
-              <span className="text-[10px] text-[#FF4D00] font-mono mt-0.5">Federal Urdu University</span>
-            </div>
-
-          </div>
-
         </section>
 
         {/* ========================================================================= */}
@@ -407,120 +327,55 @@ export default function App() {
         {/* ========================================================================= */}
         {/* ABOUT SECTION */}
         {/* ========================================================================= */}
-        <section id="about" className="py-16 lg:py-20 border-t border-[#1C1C1C] relative z-10">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            {/* Left Column: Code Terminal & Competency Matrix */}
-            <div className="lg:col-span-6 flex flex-col gap-4">
-              
-              {/* Terminal Frame */}
-              <div className="relative rounded-xl overflow-hidden border border-[#222222] bg-[#121212] shadow-2xl">
-                <TerminalTyping />
-              </div>
+        <section id="about" className="py-12 lg:py-16 border-t border-[#1C1C1C] relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] leading-tight mb-4">
+              Turning Raw Data Into <span className="text-[#FF4D00]">Actionable AI Solutions</span>
+            </h2>
 
-              {/* Engineering Competency */}
-              <div className="bg-[#121212] border border-[#222222] p-5 rounded-xl">
-                <h4 className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-widest mb-3 flex items-center gap-2">
-                  <span className="w-1.5 h-3 bg-[#FF4D00] rounded-full" />
-                  Engineering Competencies
-                </h4>
-                <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="bg-[#181818] p-2.5 rounded border border-[#242424] flex items-center justify-between">
-                    <span className="text-neutral-300 font-medium">Data Analytics & ETL</span>
-                    <span className="text-[#FF4D00] font-mono font-bold">Pandas/SQL</span>
-                  </div>
-                  <div className="bg-[#181818] p-2.5 rounded border border-[#242424] flex items-center justify-between">
-                    <span className="text-neutral-300 font-medium">Predictive ML</span>
-                    <span className="text-[#FF4D00] font-mono font-bold">Scikit/XGBoost</span>
-                  </div>
-                  <div className="bg-[#181818] p-2.5 rounded border border-[#242424] flex items-center justify-between">
-                    <span className="text-neutral-300 font-medium">Full-Stack SaaS</span>
-                    <span className="text-[#FF4D00] font-mono font-bold">FastAPI/Next.js</span>
-                  </div>
-                  <div className="bg-[#181818] p-2.5 rounded border border-[#242424] flex items-center justify-between">
-                    <span className="text-neutral-300 font-medium">Workflow Automation</span>
-                    <span className="text-[#FF4D00] font-mono font-bold">n8n / Agents</span>
-                  </div>
-                </div>
-              </div>
+            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed mb-6">
+              I engineer practical machine learning models, executive BI dashboards, and full-stack AI SaaS applications grounded in clean Python and TypeScript architecture.
+            </p>
 
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-mono text-neutral-400">
+              <span>BS in Computer Science · Federal Urdu University</span>
+              <span aria-hidden="true" className="text-[#FF4D00]">·</span>
+              <span>AI/ML · Data Analytics · Full-Stack SaaS</span>
             </div>
-
-            {/* Right Column: Narrative Position Statement */}
-            <div className="lg:col-span-6 flex flex-col items-start">
-              
-              <div className="inline-block bg-[#FF4D00]/10 border border-[#FF4D00]/30 text-[#FF4D00] text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-2.5">
-                ABOUT MUHAMMAD ANAS KHAN
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] leading-tight mb-4">
-                Turning Raw Data Into <br className="hidden sm:block" />
-                <span className="text-[#FF4D00]">Actionable AI Solutions</span>
-              </h2>
-
-              <div className="space-y-3 text-neutral-300 text-xs sm:text-sm leading-relaxed mb-6">
-                <p>
-                  I engineer practical <strong className="text-white">machine learning models, executive BI dashboards, and full-stack AI SaaS applications</strong> that turn complex data into clear strategic decisions, automated workflows, and measurable business growth.
-                </p>
-                <p className="text-neutral-400">
-                  Every solution is grounded in clean Python and TypeScript architecture, tested data pipelines, and production-ready code.
-                </p>
-              </div>
-
-              {/* Education & credentials badge */}
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="bg-[#121212] border border-[#222222] px-3.5 py-2 rounded-lg">
-                  <div className="text-[9.5px] font-mono uppercase text-[#FF4D00] font-bold">DEGREE</div>
-                  <div className="text-xs font-semibold text-white">BS in Computer Science • Federal Urdu University</div>
-                </div>
-                <div className="bg-[#121212] border border-[#222222] px-3.5 py-2 rounded-lg">
-                  <div className="text-[9.5px] font-mono uppercase text-[#FF4D00] font-bold">CORE FOCUS</div>
-                  <div className="text-xs font-semibold text-white">AI/ML • Data Analytics • Full-Stack SaaS</div>
-                </div>
-              </div>
-
-            </div>
-
           </div>
-
         </section>
 
         {/* ========================================================================= */}
         {/* CONTACT / CTA SECTION */}
         {/* ========================================================================= */}
-        <section id="contact" className="py-14 lg:py-20 border-t border-[#1C1C1C] relative z-10">
+        <section id="contact" className="py-12 lg:py-16 border-t border-[#1C1C1C] relative z-10">
           
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <div className="inline-block bg-[#FF4D00]/10 border border-[#FF4D00]/30 text-[#FF4D00] text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-2.5">
-              START A CONVERSATION
-            </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] mb-2.5">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] mb-3">
               Let's Work Together
             </h2>
             <div className="w-10 h-0.5 bg-[#FF4D00] mx-auto mb-3" />
-            <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed">
-              Have a data challenge, need an ML model, or want to build a custom AI app? Let's talk.
+            <p className="text-neutral-400 text-xs sm:text-sm">
+              Have a data challenge, ML model, or custom AI app in mind?
             </p>
           </div>
 
           <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               
               {/* Direct Email */}
               <a 
                 href="mailto:anaskhanz.dev@gmail.com"
-                className="bg-[#121212] border border-[#222222] p-6 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
+                className="bg-[#121212] border border-[#222222] p-5 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
               >
-                <div className="h-12 w-12 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0 group-hover:scale-105 transition-transform">
-                  <Mail size={22} />
+                <div className="h-11 w-11 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0">
+                  <Mail size={20} />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] text-neutral-400 font-mono font-bold uppercase tracking-wider block">Direct Email</span>
+                  <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block">Email</span>
                   <span className="text-white group-hover:text-[#FF4D00] text-sm font-semibold transition-colors mt-0.5 block truncate">
                     anaskhanz.dev@gmail.com
                   </span>
-                  <span className="text-[11px] text-neutral-500 mt-0.5 block">Send project requirements or inquiries</span>
                 </div>
               </a>
 
@@ -529,17 +384,16 @@ export default function App() {
                 href="https://wa.me/923112813828" 
                 target="_blank" 
                 rel="noreferrer"
-                className="bg-[#121212] border border-[#222222] p-6 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
+                className="bg-[#121212] border border-[#222222] p-5 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
               >
-                <div className="h-12 w-12 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0 group-hover:scale-105 transition-transform">
-                  <Phone size={22} />
+                <div className="h-11 w-11 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0">
+                  <Phone size={20} />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] text-neutral-400 font-mono font-bold uppercase tracking-wider block">WhatsApp & Phone</span>
+                  <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block">WhatsApp</span>
                   <span className="text-white group-hover:text-[#FF4D00] text-sm font-semibold transition-colors mt-0.5 block">
                     +92 311 2813828
                   </span>
-                  <span className="text-[11px] text-neutral-500 mt-0.5 block">Quick chat & consultation calls</span>
                 </div>
               </a>
 
@@ -548,17 +402,16 @@ export default function App() {
                 href="https://www.linkedin.com/in/anas-khan1290/" 
                 target="_blank" 
                 rel="noreferrer"
-                className="bg-[#121212] border border-[#222222] p-6 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
+                className="bg-[#121212] border border-[#222222] p-5 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
               >
-                <div className="h-12 w-12 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0 group-hover:scale-105 transition-transform">
-                  <Linkedin size={22} />
+                <div className="h-11 w-11 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0">
+                  <Linkedin size={20} />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] text-neutral-400 font-mono font-bold uppercase tracking-wider block">LinkedIn Profile</span>
+                  <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block">LinkedIn</span>
                   <span className="text-white group-hover:text-[#FF4D00] text-sm font-semibold transition-colors mt-0.5 block truncate">
                     linkedin.com/in/anas-khan1290
                   </span>
-                  <span className="text-[11px] text-neutral-500 mt-0.5 block">Professional network & recommendations</span>
                 </div>
               </a>
 
@@ -567,17 +420,16 @@ export default function App() {
                 href="https://github.com/AnasKhan2310" 
                 target="_blank" 
                 rel="noreferrer"
-                className="bg-[#121212] border border-[#222222] p-6 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
+                className="bg-[#121212] border border-[#222222] p-5 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
               >
-                <div className="h-12 w-12 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0 group-hover:scale-105 transition-transform">
-                  <Github size={22} />
+                <div className="h-11 w-11 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0">
+                  <Github size={20} />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] text-neutral-400 font-mono font-bold uppercase tracking-wider block">GitHub Code</span>
+                  <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block">GitHub</span>
                   <span className="text-white group-hover:text-[#FF4D00] text-sm font-semibold transition-colors mt-0.5 block truncate">
                     github.com/AnasKhan2310
                   </span>
-                  <span className="text-[11px] text-neutral-500 mt-0.5 block">Open-source projects & model pipelines</span>
                 </div>
               </a>
 
@@ -598,13 +450,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-white text-base">Cod<span className="text-[#FF4D00]">≡</span>r</span>
             <span className="text-neutral-700">|</span>
-            <span>Muhammad Anas Khan • AI & Data Solutions</span>
-          </div>
-
-          {/* Clean Expertise Pill */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141414] border border-[#242424] text-[11px] font-mono text-neutral-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />
-            <span>Data Analytics · Machine Learning · AI Applications</span>
+            <span>Muhammad Anas Khan</span>
           </div>
 
           {/* Social Links */}
@@ -621,7 +467,7 @@ export default function App() {
           </div>
 
           <div className="font-mono text-[11px] text-neutral-600">
-            &copy; {new Date().getFullYear()} Muhammad Anas Khan. All rights reserved.
+            &copy; {new Date().getFullYear()} Muhammad Anas Khan.
           </div>
 
         </div>
