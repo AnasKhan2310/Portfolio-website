@@ -69,7 +69,7 @@ export const ServicesSection: React.FC = () => {
         <div className="inline-block bg-[#FF4D00]/10 border border-[#FF4D00]/25 text-[#FF4D00] text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-2.5">
           SOLUTIONS
         </div>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-berghan text-white tracking-[-0.02em] mb-2.5">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] mb-2.5">
           How I Help Businesses Solve Problems
         </h2>
         <div className="w-10 h-0.5 bg-[#FF4D00] mx-auto mb-3" />
@@ -101,7 +101,7 @@ export const ServicesSection: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold font-berghan text-white tracking-tight mb-1">
+                <h3 className="text-base font-bold font-display text-white tracking-tight mb-1">
                   {srv.title}
                 </h3>
                 <span className="text-[10px] font-mono text-[#FF4D00] uppercase tracking-wider block mb-2.5">

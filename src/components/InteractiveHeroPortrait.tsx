@@ -258,17 +258,17 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. ENLARGED EDITORIAL NAME & HEADLINE (BERGHAN FONT & BOLD CONTRAST) */}
+      {/* 2. ENLARGED EDITORIAL NAME & HEADLINE (GEOMETRIC DISPLAY & BOLD CONTRAST) */}
       {/* ========================================================================= */}
       <div className="relative z-30 w-full max-w-5xl mx-auto text-center px-4 -mt-16 sm:-mt-20 md:-mt-24">
         
-        {/* Name in Berghan - Bold & Straight (Non-Italic) */}
-        <div className="font-berghan text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black not-italic tracking-tight text-white leading-tight mb-3">
+        {/* Name - Bold & Straight (Non-Italic) */}
+        <div className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black not-italic tracking-tight text-white leading-tight mb-3">
           Muhammad Anas Khan
         </div>
 
-        {/* Primary Professional Headline in Berghan */}
-        <h1 className="font-berghan text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 max-w-4xl mx-auto">
+        {/* Primary Professional Headline */}
+        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 max-w-4xl mx-auto">
           I Help Businesses <span className="text-[#FF4D00]">Turn Data Into AI Solutions</span>
         </h1>
 
@@ -281,7 +281,7 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
           <a
             href="#projects"
-            className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-sm sm:text-base font-berghan font-bold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all shadow-[0_0_25px_rgba(255,77,0,0.4)] hover:shadow-[0_0_30px_rgba(255,77,0,0.55)] flex items-center gap-2.5 cursor-pointer"
+            className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-sm sm:text-base font-display font-bold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all shadow-[0_0_25px_rgba(255,77,0,0.4)] hover:shadow-[0_0_30px_rgba(255,77,0,0.55)] flex items-center gap-2.5 cursor-pointer"
           >
             <span>View My Projects</span>
             <ArrowDown size={16} className="animate-bounce" />
@@ -289,7 +289,7 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
 
           <a
             href="#contact"
-            className="bg-[#121212] hover:bg-[#1A1A1A] text-white border border-[#2E2E2E] hover:border-neutral-400 text-sm sm:text-base font-berghan font-semibold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all flex items-center gap-2.5 cursor-pointer group"
+            className="bg-[#121212] hover:bg-[#1A1A1A] text-white border border-[#2E2E2E] hover:border-neutral-400 text-sm sm:text-base font-display font-semibold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all flex items-center gap-2.5 cursor-pointer group"
           >
             <span>Let's Work Together</span>
             <ArrowUpRight size={17} className="text-[#FF4D00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -299,7 +299,7 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
             <button
               type="button"
               onClick={onOpenResume}
-              className="bg-[#141414] hover:bg-[#1C1C1C] text-neutral-300 hover:text-white border border-[#262626] hover:border-neutral-500 text-sm sm:text-base font-berghan font-medium px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
+              className="bg-[#141414] hover:bg-[#1C1C1C] text-neutral-300 hover:text-white border border-[#262626] hover:border-neutral-500 text-sm sm:text-base font-display font-medium px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
             >
               <Download size={16} className="text-[#FF4D00] group-hover:scale-110 transition-transform" />
               <span>Download Resume</span>

@@ -25,11 +25,11 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
         <head>
           <title>Muhammad Anas Khan - Resume</title>
           <meta charset="utf-8">
-          <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
           <style>
             @page { size: A4; margin: 12mm 15mm; }
             body { 
-              font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+              font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
               color: #111827; 
               background: #ffffff; 
               line-height: 1.45;
@@ -37,7 +37,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               margin: 0;
               padding: 10px;
             }
-            h1, h2, h3 { margin: 0; font-family: 'Poppins', sans-serif; }
+            h1, h2, h3 { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
             h1 { font-size: 26px; color: #111827; }
             .tagline { color: #ea580c; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
             .header-contacts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 12px; color: #4b5563; border-bottom: 2px solid #ea580c; padding-bottom: 12px; }

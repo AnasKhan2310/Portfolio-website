@@ -26,7 +26,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           <div className="inline-block bg-[#FF4D00]/10 border border-[#FF4D00]/25 text-[#FF4D00] text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-2.5">
             PORTFOLIO
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-berghan text-white tracking-[-0.02em] mb-2.5">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] mb-2.5">
             Featured Projects & Real Solutions
           </h2>
           <div className="w-10 h-0.5 bg-[#FF4D00] mx-auto" />
@@ -45,7 +45,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   <span className="text-xs font-mono font-bold text-[#FF4D00] block mb-1.5">
                     0{index + 1}.
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold font-berghan text-white tracking-tight group-hover:text-[#FF4D00] transition-colors leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold font-display text-white tracking-tight group-hover:text-[#FF4D00] transition-colors leading-snug">
                     {project.title}
                   </h3>
                 </div>

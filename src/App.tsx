@@ -454,7 +454,7 @@ export default function App() {
                 ABOUT MUHAMMAD ANAS KHAN
               </div>
 
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-berghan text-white tracking-[-0.02em] leading-tight mb-4">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] leading-tight mb-4">
                 Turning Raw Data Into <br className="hidden sm:block" />
                 <span className="text-[#FF4D00]">Actionable AI Solutions</span>
               </h2>
@@ -495,7 +495,7 @@ export default function App() {
             <div className="inline-block bg-[#FF4D00]/10 border border-[#FF4D00]/30 text-[#FF4D00] text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-2.5">
               START A CONVERSATION
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-berghan text-white tracking-[-0.02em] mb-2.5">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] mb-2.5">
               Let's Work Together
             </h2>
             <div className="w-10 h-0.5 bg-[#FF4D00] mx-auto mb-3" />
