@@ -169,7 +169,7 @@ export default function App() {
       {/* ========================================================================= */}
       {/* HEADER / NAVIGATION BAR (EXACT MATCH TO REFERENCE) */}
       {/* ========================================================================= */}
-      <header className="relative z-40 w-full max-w-7xl mx-auto pt-3 sm:pt-6 px-3 sm:px-6 lg:px-8">
+      <header className="relative z-40 w-full max-w-7xl mx-auto pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8">
         <nav className="flex items-center justify-between py-2.5 sm:py-3 px-3 sm:px-6 bg-[#111111] border border-[#222222] rounded-xl shadow-lg">
           
           {/* Brand Logo */}
@@ -295,7 +295,7 @@ export default function App() {
         {/* ========================================================================= */}
         {/* HERO SECTION */}
         {/* ========================================================================= */}
-        <section id="hero" className="relative pt-4 sm:pt-6 pb-8 lg:pb-12">
+        <section id="hero" className="relative pt-2 pb-6 lg:pb-8">
           <div className="relative z-10 w-full flex flex-col items-center justify-center">
             <InteractiveHeroPortrait onOpenResume={() => setIsResumeModalOpen(true)} />
           </div>

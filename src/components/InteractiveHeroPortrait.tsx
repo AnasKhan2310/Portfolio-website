@@ -218,95 +218,94 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
   const canvasOpacity = Math.min(1, scrollProgress * 1.6);
 
   return (
-    <div className="relative w-full flex flex-col items-center justify-center select-none pt-4 pb-12">
+    <div className="relative w-full flex flex-col items-center select-none">
 
       {/* ========================================================================= */}
-      {/* 1. ENLARGED PORTRAIT CONTAINER (CLEAN PURE BLACK BACKGROUND, NO YELLOW/AMBER GLOW) */}
+      {/* 1ST SCREEN LOCKUP: TOP BAR + PORTRAIT + NAME + HEADLINE ONLY              */}
       {/* ========================================================================= */}
-      <div 
-        className="relative w-full max-w-[340px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[500px] aspect-[660/800] mx-auto flex flex-col items-center justify-center group"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        aria-label="Portrait with gentle particle dispersion on scroll"
-      >
-        {/* The 100% Real Studio Portrait Photo (Clean transparent edges, no yellow rim/shade) */}
-        <motion.div 
-          className="absolute inset-0 w-full h-full flex items-center justify-center z-10 pointer-events-none overflow-hidden"
-          animate={{
-            opacity: photoOpacity,
-            scale: 1 - scrollProgress * 0.04,
-          }}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
+      <div className="w-full min-h-[calc(100vh-80px)] flex flex-col items-center justify-center py-2">
+        <div 
+          className="relative w-[min(88vw,58vh,490px)] aspect-[660/800] mx-auto flex flex-col items-center justify-center group"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          aria-label="Portrait with gentle particle dispersion on scroll"
         >
-          <img 
-            src="/anas_portrait.png" 
-            alt="Muhammad Anas Khan - Studio Portrait" 
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-top select-none pointer-events-none"
-            draggable={false}
-          />
-        </motion.div>
+          {/* The 100% Real Studio Portrait Photo */}
+          <motion.div 
+            className="absolute inset-0 w-full h-full flex items-center justify-center z-10 pointer-events-none overflow-hidden"
+            animate={{
+              opacity: photoOpacity,
+              scale: 1 - scrollProgress * 0.04,
+            }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+          >
+            <img 
+              src="/anas_portrait.png" 
+              alt="Muhammad Anas Khan - Studio Portrait" 
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-top select-none pointer-events-none"
+              draggable={false}
+            />
+          </motion.div>
 
-        {/* Tiny Particle Matrix Canvas (Gentle, slow float) */}
-        <canvas
-          ref={canvasRef}
-          width={320}
-          height={388}
-          style={{ opacity: canvasOpacity }}
-          className="w-full h-full object-cover object-top pointer-events-none z-20 transition-opacity duration-300"
-        />
+          {/* Tiny Particle Matrix Canvas */}
+          <canvas
+            ref={canvasRef}
+            width={320}
+            height={388}
+            style={{ opacity: canvasOpacity }}
+            className="w-full h-full object-cover object-top pointer-events-none z-20 transition-opacity duration-300"
+          />
+        </div>
+
+        {/* Enlarged Name & Headline */}
+        <div className="relative z-30 w-full max-w-5xl mx-auto text-center px-4 -mt-12 sm:-mt-16 md:-mt-[72px]">
+          <div className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold not-italic tracking-tight text-white leading-tight mb-1.5">
+            Muhammad Anas Khan
+          </div>
+
+          <h1 className="font-display text-xl sm:text-2xl md:text-3xl lg:text-[38px] font-bold text-white tracking-tight leading-[1.2] max-w-4xl mx-auto">
+            I Help Businesses <span className="text-[#FF4D00]">Turn Data Into AI Solutions</span>
+          </h1>
+        </div>
       </div>
 
       {/* ========================================================================= */}
-      {/* 2. ENLARGED EDITORIAL NAME & HEADLINE (GEOMETRIC DISPLAY & BOLD CONTRAST) */}
+      {/* BELOW THE FOLD: SUPPORTING LINE & ACTION BUTTONS                          */}
       {/* ========================================================================= */}
-      <div className="relative z-30 w-full max-w-5xl mx-auto text-center px-4 -mt-16 sm:-mt-20 md:-mt-24">
-        
-        {/* Name - Bold & Straight (Non-Italic) */}
-        <div className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black not-italic tracking-tight text-white leading-tight mb-3">
-          Muhammad Anas Khan
-        </div>
-
-        {/* Primary Professional Headline */}
-        <h1 className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 max-w-4xl mx-auto">
-          I Help Businesses <span className="text-[#FF4D00]">Turn Data Into AI Solutions</span>
-        </h1>
-
-        {/* Supporting Text */}
-        <p className="text-neutral-400 text-sm sm:text-base md:text-lg font-normal max-w-2xl mx-auto leading-relaxed mb-8">
+      <div className="w-full max-w-3xl mx-auto text-center px-4 pt-2 pb-6">
+        <p className="text-neutral-400 text-xs sm:text-sm font-normal max-w-xl mx-auto leading-relaxed mb-5">
           Data analytics dashboards, machine learning models, and practical AI apps.
         </p>
 
-        {/* 3 Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
           <a
             href="#projects"
-            className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-sm sm:text-base font-display font-bold px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl transition-all shadow-[0_0_25px_rgba(255,77,0,0.4)] hover:shadow-[0_0_30px_rgba(255,77,0,0.55)] flex items-center gap-2 cursor-pointer"
+            className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs sm:text-sm font-display font-bold px-5 py-2.5 sm:py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(255,77,0,0.35)] hover:shadow-[0_0_25px_rgba(255,77,0,0.5)] flex items-center gap-2 cursor-pointer"
           >
             <span>View Projects</span>
-            <ArrowDown size={16} />
+            <ArrowDown size={14} />
           </a>
 
           <a
             href="#contact"
-            className="bg-[#121212] hover:bg-[#1A1A1A] text-white border border-[#2E2E2E] hover:border-neutral-400 text-sm sm:text-base font-display font-semibold px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
+            className="bg-[#121212] hover:bg-[#1A1A1A] text-white border border-[#2E2E2E] hover:border-neutral-400 text-xs sm:text-sm font-display font-semibold px-5 py-2.5 sm:py-3 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
           >
             <span>Let's Talk</span>
-            <ArrowUpRight size={16} className="text-[#FF4D00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight size={15} className="text-[#FF4D00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
 
           {onOpenResume && (
             <button
               type="button"
               onClick={onOpenResume}
-              className="bg-[#141414] hover:bg-[#1C1C1C] text-neutral-300 hover:text-white border border-[#262626] hover:border-neutral-500 text-sm sm:text-base font-display font-medium px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
+              className="bg-[#141414] hover:bg-[#1C1C1C] text-neutral-300 hover:text-white border border-[#262626] hover:border-neutral-500 text-xs sm:text-sm font-display font-medium px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
             >
-              <Download size={16} className="text-[#FF4D00]" />
+              <Download size={14} className="text-[#FF4D00]" />
               <span>Resume</span>
             </button>
           )}
         </div>
-
       </div>
 
     </div>
