@@ -1,15 +1,11 @@
 import express from 'express';
 import path from 'path';
-import chatHandler from './api/chat';
 
 async function startServer() {
   const app = express();
   const PORT = 3000;
 
   app.use(express.json());
-
-  // API route for Gemini Chatbot
-  app.post('/api/chat', chatHandler);
 
   // Vite middleware for development vs static files for production
   if (process.env.NODE_ENV !== 'production') {

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { motion } from 'motion/react';
 import { ResumeModal } from './components/ResumeModal';
@@ -10,11 +10,8 @@ import { TechStackSection } from './components/TechStackSection';
 import NetworkBackground from './components/NetworkBackground';
 import InteractiveHeroPortrait from './components/InteractiveHeroPortrait';
 import { ProjectItem } from './data/projectsData';
-import { ANAS_CHATBOT_SYSTEM_INSTRUCTION } from './data/chatbotKnowledge';
 import { 
-  Send, 
   X, 
-  Bot, 
   Github, 
   Linkedin, 
   Mail, 
@@ -22,42 +19,15 @@ import {
   Phone
 } from 'lucide-react';
 
-interface ChatMessage {
-  role: 'user' | 'assistant';
-  parts: { text: string }[];
-}
-
 export default function App() {
   // Navigation active tab & mobile menu
   const [activeNav, setActiveNav] = useState<'hero' | 'solutions' | 'projects' | 'process' | 'about' | 'contact'>('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
-  // Floating Chatbot controls
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const [inputMessage, setInputMessage] = useState('');
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: 'assistant',
-      parts: [{
-        text: "Hello! I'm Anas's AI Assistant. Muhammad Anas Khan is an AI + Data + SaaS Developer (BSCS, Federal Urdu University) who ships deployed ML models, BI dashboards, and full-stack AI apps. What problem are you looking to solve today?"
-      }]
-    }
-  ]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [chatError, setChatError] = useState<string | null>(null);
-
   // Modals state
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<ProjectItem | null>(null);
   const [isCaseStudyModalOpen, setIsCaseStudyModalOpen] = useState(false);
-
-  // Message scroll reference
-  const chatEndRef = useRef<HTMLDivElement>(null);
-
-  // Auto scroll to chatbot message updates
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isLoading]);
 
   // Open Case Study Modal
   const handleOpenCaseStudy = (project: ProjectItem) => {
@@ -68,96 +38,6 @@ export default function App() {
   // Open Interactive Previews
   const handleOpenInteractivePreview = (_type?: string) => {
     // Reserved for future interactive applet demos
-  };
-
-  // System instruction for Gemini chatbot
-  const systemInstruction = ANAS_CHATBOT_SYSTEM_INSTRUCTION;
-
-  const suggestions = [
-    "How can Anas automate manual Excel/reporting or integrate AI?",
-    "Tell me about Anas's deployed projects (MediScan AI, ZestFit & more)",
-    "What roles, tech stack & services does Anas offer?"
-  ];
-
-  // Send message to Server
-  const handleSendMessage = async (textToSend: string) => {
-    const text = textToSend.trim();
-    if (!text) return;
-
-    const userMessage: ChatMessage = {
-      role: 'user',
-      parts: [{ text }]
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    setInputMessage('');
-    setIsLoading(true);
-    setChatError(null);
-
-    const updatedHistory = [...messages, userMessage].map(msg => ({
-      role: msg.role === 'assistant' ? 'model' : 'user',
-      parts: msg.parts
-    }));
-
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          contents: updatedHistory,
-          systemInstruction
-        })
-      });
-
-      if (!response.ok) {
-        if (response.status === 401) {
-          throw new Error("GEMINI_API_KEY_MISSING");
-        }
-        
-        let errMessage = "Failed to fetch response";
-        try {
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.includes("application/json")) {
-            const errData = await response.json();
-            errMessage = errData.error || errMessage;
-          } else {
-            const text = await response.text();
-            if (text.includes("<title>")) {
-              const match = text.match(/<title>(.*?)<\/title>/);
-              errMessage = match ? `Server Error: ${match[1]}` : `Server returned HTML error (${response.status})`;
-            } else {
-              errMessage = text.substring(0, 150) || `Server returned status code ${response.status}`;
-            }
-          }
-        } catch (e) {
-          errMessage = `Server error status: ${response.status}`;
-        }
-        throw new Error(errMessage);
-      }
-
-      const contentType = response.headers.get("content-type");
-      if (contentType && contentType.includes("application/json")) {
-        const data = await response.json();
-        setMessages(prev => [...prev, {
-          role: 'assistant',
-          parts: [{ text: data.text }]
-        }]);
-      } else {
-        const text = await response.text();
-        throw new Error(`Invalid non-JSON response from server: ${text.substring(0, 150)}`);
-      }
-    } catch (error: any) {
-      console.error("Chatbot query error:", error);
-      if (error.message === "GEMINI_API_KEY_MISSING" || error.message.includes("401")) {
-        setChatError("API Key is missing. Please configure GEMINI_API_KEY in AI Studio to try out the AI assistant.");
-      } else {
-        setChatError(`Error: ${error.message || "Something went wrong. Please check your connection."}`);
-      }
-    } finally {
-      setIsLoading(false);
-    }
   };
 
   return (
@@ -472,132 +352,6 @@ export default function App() {
 
         </div>
       </footer>
-
-      {/* ========================================================================= */}
-      {/* FLOATING GEMINI AI CHATBOT DRAWER */}
-      {/* ========================================================================= */}
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-3 font-sans">
-        
-        {!isChatOpen ? (
-          <button 
-            id="chatbot-trigger-bubble"
-            onClick={() => setIsChatOpen(true)}
-            className="h-12 w-12 rounded-full bg-[#FF4D00] hover:bg-[#E04400] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
-            title="Ask Anas's AI Assistant"
-            aria-label="Open AI Assistant Chat"
-          >
-            <Bot size={22} className="text-white" />
-            <span className="absolute top-0 right-0 h-3 w-3 bg-[#FF4D00] border-2 border-[#0A0A0A] rounded-full" />
-          </button>
-        ) : (
-          <div className="w-[calc(100vw-32px)] sm:w-[370px] max-w-[370px] h-[480px] max-h-[calc(100vh-90px)] bg-[#121212] border border-[#2A2A2A] rounded-xl shadow-xl flex flex-col overflow-hidden relative">
-            
-            {/* Header */}
-            <div className="bg-[#1A1A1A] px-4 py-3.5 border-b border-[#262626] flex items-center justify-between text-white">
-              <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 bg-[#FF4D00]/10 border border-[#FF4D00]/30 rounded-lg flex items-center justify-center">
-                  <Bot size={16} className="text-[#FF4D00]" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-xs tracking-wider uppercase font-mono text-white">ANAS'S AI ASSISTANT</h3>
-                  <div className="flex items-center gap-1 mt-0.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF4D00] inline-block animate-ping" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF4D00] inline-block -ml-2.5" />
-                    <span className="text-[8px] font-bold text-neutral-400 uppercase tracking-widest font-mono">ONLINE</span>
-                  </div>
-                </div>
-              </div>
-              <button 
-                onClick={() => setIsChatOpen(false)}
-                className="p-1 text-neutral-400 hover:text-white rounded-md hover:bg-white/5 transition-colors cursor-pointer"
-                title="Close"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            {/* Chat History Panel */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-3 flex flex-col bg-[#0F0F0F]">
-              {messages.map((msg, index) => (
-                <div 
-                  key={index} 
-                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div className={`p-3 rounded-xl text-xs leading-relaxed max-w-[85%] ${
-                    msg.role === 'user' 
-                      ? 'bg-[#FF4D00] text-white rounded-br-none font-medium' 
-                      : 'bg-[#181818] text-neutral-200 border border-[#282828] rounded-bl-none'
-                  }`}>
-                    {msg.parts[0].text}
-                  </div>
-                </div>
-              ))}
-
-              {isLoading && (
-                <div className="flex justify-start">
-                  <div className="p-3 rounded-xl bg-[#181818] border border-[#282828] text-xs text-neutral-400 rounded-bl-none flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 bg-[#FF4D00] rounded-full animate-bounce" />
-                    <span className="h-1.5 w-1.5 bg-[#FF4D00] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="h-1.5 w-1.5 bg-[#FF4D00] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
-                  </div>
-                </div>
-              )}
-
-              {chatError && (
-                <div className="p-3 bg-red-950/40 border border-red-800/60 text-red-300 rounded-xl text-xs flex flex-col gap-1.5 font-mono">
-                  <p className="font-bold text-[10px] uppercase text-red-400">Notice:</p>
-                  <p className="text-[11px]">{chatError}</p>
-                </div>
-              )}
-
-              <div ref={chatEndRef} />
-            </div>
-
-            {/* Quick Prompts */}
-            {messages.length === 1 && (
-              <div className="px-3 py-2 border-t border-[#222222] bg-[#141414] flex flex-col gap-1 shrink-0">
-                <span className="text-[8.5px] text-neutral-500 font-bold uppercase tracking-wider font-mono">Suggested Inquiries</span>
-                <div className="flex flex-col gap-1">
-                  {suggestions.map((prompt, sIdx) => (
-                    <button 
-                      key={sIdx}
-                      onClick={() => handleSendMessage(prompt)}
-                      className="text-left text-xs text-neutral-300 hover:text-white bg-[#1A1A1A] hover:bg-[#242424] border border-[#282828] px-2.5 py-1.5 rounded-md transition-all cursor-pointer"
-                    >
-                      {prompt}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Input Box */}
-            <div className="p-2.5 border-t border-[#222222] bg-[#141414] flex items-center gap-2">
-              <input 
-                type="text" 
-                value={inputMessage}
-                onChange={(e) => setInputMessage(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') handleSendMessage(inputMessage);
-                }}
-                disabled={isLoading}
-                placeholder="Ask about AI & Data Solutions..." 
-                className="flex-1 bg-[#1E1E1E] text-white text-xs border border-[#2D2D2D] focus:border-[#FF4D00] focus:outline-none rounded-lg px-3 py-2.5 transition-colors disabled:opacity-50"
-              />
-              <button 
-                onClick={() => handleSendMessage(inputMessage)}
-                disabled={isLoading || !inputMessage.trim()}
-                className="bg-[#FF4D00] hover:bg-[#E04400] text-white p-2.5 rounded-lg transition-all flex items-center justify-center disabled:bg-neutral-800 disabled:text-neutral-600 shrink-0 cursor-pointer"
-                title="Send"
-              >
-                <Send size={14} />
-              </button>
-            </div>
-
-          </div>
-        )}
-
-      </div>
 
       {/* Analytics & Modals */}
       <Analytics />
