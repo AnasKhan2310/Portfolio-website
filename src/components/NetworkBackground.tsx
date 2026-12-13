@@ -166,7 +166,7 @@ export default function NetworkBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-40"
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-40"
       style={{ mixBlendMode: 'normal' }}
     />
   );

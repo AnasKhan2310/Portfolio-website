@@ -49,8 +49,8 @@ export default function App() {
       {/* ========================================================================= */}
       {/* HEADER / NAVIGATION BAR (EXACT MATCH TO REFERENCE) */}
       {/* ========================================================================= */}
-      <header className="relative z-40 w-full max-w-7xl mx-auto pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8">
-        <nav className="flex items-center justify-between py-2.5 sm:py-3 px-3 sm:px-6 bg-[#111111] border border-[#222222] rounded-xl shadow-lg">
+      <header className="relative z-40 w-full max-w-7xl mx-auto pt-3 sm:pt-4 px-4 sm:px-6 lg:px-8">
+        <nav className="flex items-center justify-between gap-4 sm:gap-8 py-2.5 sm:py-3 px-4 sm:px-6 bg-[#111111] border border-[#222222] rounded-xl shadow-lg">
           
           {/* Brand Logo */}
           <a href="#hero" className="flex items-center gap-2.5 group cursor-pointer whitespace-nowrap shrink-0">
@@ -62,7 +62,7 @@ export default function App() {
           </a>
 
           {/* Center Navigation Links */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-6 lg:gap-8">
             <a
               href="#hero"
               onClick={() => setActiveNav('hero')}
@@ -117,16 +117,18 @@ export default function App() {
             <a
               href="#contact"
               onClick={() => setActiveNav('contact')}
-              className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs sm:text-[13px] font-bold px-4 sm:px-5 py-2 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs sm:text-[13px] font-bold px-4 sm:px-5 py-2 min-h-[40px] flex items-center rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               Let's Talk
             </a>
 
             {/* Mobile menu hamburger toggle */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 sm:p-2 text-neutral-300 hover:text-white bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg transition-colors"
+              className="md:hidden h-10 w-10 flex items-center justify-center text-neutral-300 hover:text-white bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg transition-colors cursor-pointer"
               aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -138,7 +140,7 @@ export default function App() {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="md:hidden mt-2 p-2.5 bg-[#121212] border border-[#222222] rounded-lg flex flex-col gap-1 shadow-2xl relative z-50"
+            className="md:hidden mt-2 p-2 bg-[#121212] border border-[#222222] rounded-xl flex flex-col gap-1 shadow-2xl relative z-50"
           >
             {[
               { id: 'hero', label: 'Home', href: '#hero' },
@@ -154,7 +156,7 @@ export default function App() {
                   setActiveNav(item.id as any);
                   setMobileMenuOpen(false);
                 }}
-                className={`px-3 py-2 rounded-md text-xs font-medium ${
+                className={`px-3.5 py-2.5 min-h-[44px] flex items-center rounded-lg text-sm font-medium ${
                   activeNav === item.id 
                     ? 'bg-[#FF4D00] text-white font-semibold' 
                     : 'text-neutral-300 hover:bg-white/5'
@@ -170,12 +172,12 @@ export default function App() {
       {/* ========================================================================= */}
       {/* MAIN BODY CONTENT */}
       {/* ========================================================================= */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10 overflow-x-hidden">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 overflow-x-clip">
         
         {/* ========================================================================= */}
         {/* HERO SECTION */}
         {/* ========================================================================= */}
-        <section id="hero" className="relative pt-2 pb-6 lg:pb-8">
+        <section id="hero" className="relative pt-1 sm:pt-2 pb-6 lg:pb-8">
           <div className="relative z-10 w-full flex flex-col items-center justify-center">
             <InteractiveHeroPortrait onOpenResume={() => setIsResumeModalOpen(true)} />
           </div>
@@ -207,19 +209,19 @@ export default function App() {
         {/* ========================================================================= */}
         {/* ABOUT SECTION */}
         {/* ========================================================================= */}
-        <section id="about" className="py-12 lg:py-16 border-t border-[#1C1C1C] relative z-10">
+        <section id="about" className="py-10 sm:py-12 lg:py-16 border-t border-[#1C1C1C] relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] leading-tight mb-4">
               Turning Raw Data Into <span className="text-[#FF4D00]">Actionable AI Solutions</span>
             </h2>
 
-            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed mb-6">
+            <p className="text-neutral-300 text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
               I engineer practical machine learning models, executive BI dashboards, and full-stack AI SaaS applications grounded in clean Python and TypeScript architecture.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-mono text-neutral-400">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs font-mono text-neutral-400">
               <span>BS in Computer Science · Federal Urdu University</span>
-              <span aria-hidden="true" className="text-[#FF4D00]">·</span>
+              <span aria-hidden="true" className="text-[#FF4D00] hidden sm:inline">·</span>
               <span>AI/ML · Data Analytics · Full-Stack SaaS</span>
             </div>
           </div>
@@ -228,30 +230,30 @@ export default function App() {
         {/* ========================================================================= */}
         {/* CONTACT / CTA SECTION */}
         {/* ========================================================================= */}
-        <section id="contact" className="py-12 lg:py-16 border-t border-[#1C1C1C] relative z-10">
+        <section id="contact" className="py-10 sm:py-12 lg:py-16 border-t border-[#1C1C1C] relative z-10">
           
-          <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display text-white tracking-[-0.02em] mb-3">
               Let's Work Together
             </h2>
             <div className="w-10 h-0.5 bg-[#FF4D00] mx-auto mb-3" />
-            <p className="text-neutral-400 text-xs sm:text-sm">
+            <p className="text-neutral-400 text-[13px] sm:text-sm">
               Have a data challenge, ML model, or custom AI app in mind?
             </p>
           </div>
 
           <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
               
               {/* Direct Email */}
               <a 
                 href="mailto:anaskhanz.dev@gmail.com"
-                className="bg-[#121212] border border-[#222222] p-5 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
+                className="bg-[#121212] border border-[#222222] p-4 sm:p-5 min-h-[72px] rounded-xl flex items-center gap-3.5 sm:gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
               >
                 <div className="h-11 w-11 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0">
                   <Mail size={20} />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block">Email</span>
                   <span className="text-white group-hover:text-[#FF4D00] text-sm font-semibold transition-colors mt-0.5 block truncate">
                     anaskhanz.dev@gmail.com
@@ -264,12 +266,12 @@ export default function App() {
                 href="https://wa.me/923112813828" 
                 target="_blank" 
                 rel="noreferrer"
-                className="bg-[#121212] border border-[#222222] p-5 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
+                className="bg-[#121212] border border-[#222222] p-4 sm:p-5 min-h-[72px] rounded-xl flex items-center gap-3.5 sm:gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
               >
                 <div className="h-11 w-11 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0">
                   <Phone size={20} />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block">WhatsApp</span>
                   <span className="text-white group-hover:text-[#FF4D00] text-sm font-semibold transition-colors mt-0.5 block">
                     +92 311 2813828
@@ -282,12 +284,12 @@ export default function App() {
                 href="https://www.linkedin.com/in/anas-khan1290/" 
                 target="_blank" 
                 rel="noreferrer"
-                className="bg-[#121212] border border-[#222222] p-5 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
+                className="bg-[#121212] border border-[#222222] p-4 sm:p-5 min-h-[72px] rounded-xl flex items-center gap-3.5 sm:gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
               >
                 <div className="h-11 w-11 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0">
                   <Linkedin size={20} />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block">LinkedIn</span>
                   <span className="text-white group-hover:text-[#FF4D00] text-sm font-semibold transition-colors mt-0.5 block truncate">
                     linkedin.com/in/anas-khan1290
@@ -300,12 +302,12 @@ export default function App() {
                 href="https://github.com/AnasKhan2310" 
                 target="_blank" 
                 rel="noreferrer"
-                className="bg-[#121212] border border-[#222222] p-5 rounded-xl flex items-center gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
+                className="bg-[#121212] border border-[#222222] p-4 sm:p-5 min-h-[72px] rounded-xl flex items-center gap-3.5 sm:gap-4 hover:border-[#FF4D00]/50 hover:bg-[#161616] transition-all group"
               >
                 <div className="h-11 w-11 rounded-lg bg-[#FF4D00]/10 border border-[#FF4D00]/20 flex items-center justify-center text-[#FF4D00] shrink-0">
                   <Github size={20} />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <span className="text-[10px] text-neutral-400 font-mono uppercase tracking-wider block">GitHub</span>
                   <span className="text-white group-hover:text-[#FF4D00] text-sm font-semibold transition-colors mt-0.5 block truncate">
                     github.com/AnasKhan2310
@@ -323,7 +325,7 @@ export default function App() {
       {/* ========================================================================= */}
       {/* FOOTER */}
       {/* ========================================================================= */}
-      <footer className="w-full border-t border-[#1C1C1C] bg-[#0D0D0D] py-8 relative z-10 text-neutral-500 text-xs">
+      <footer className="w-full border-t border-[#1C1C1C] bg-[#0D0D0D] py-7 sm:py-8 relative z-10 text-neutral-500 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           
           {/* Logo */}
@@ -334,15 +336,31 @@ export default function App() {
           </div>
 
           {/* Social Links */}
-          <div className="flex items-center gap-4">
-            <a href="https://www.linkedin.com/in/anas-khan1290/" target="_blank" rel="noreferrer" className="text-neutral-400 hover:text-[#FF4D00] transition-colors">
-              <Linkedin size={16} />
+          <div className="flex items-center gap-2">
+            <a
+              href="https://www.linkedin.com/in/anas-khan1290/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="p-2.5 rounded-lg text-neutral-400 hover:text-[#FF4D00] hover:bg-white/5 transition-colors"
+            >
+              <Linkedin size={17} />
             </a>
-            <a href="https://github.com/AnasKhan2310" target="_blank" rel="noreferrer" className="text-neutral-400 hover:text-[#FF4D00] transition-colors">
-              <Github size={16} />
+            <a
+              href="https://github.com/AnasKhan2310"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="p-2.5 rounded-lg text-neutral-400 hover:text-[#FF4D00] hover:bg-white/5 transition-colors"
+            >
+              <Github size={17} />
             </a>
-            <a href="mailto:anaskhanz.dev@gmail.com" className="text-neutral-400 hover:text-[#FF4D00] transition-colors">
-              <Mail size={16} />
+            <a
+              href="mailto:anaskhanz.dev@gmail.com"
+              aria-label="Email"
+              className="p-2.5 rounded-lg text-neutral-400 hover:text-[#FF4D00] hover:bg-white/5 transition-colors"
+            >
+              <Mail size={17} />
             </a>
           </div>
 

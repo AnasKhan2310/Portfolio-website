@@ -223,9 +223,9 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
       {/* ========================================================================= */}
       {/* 1ST SCREEN LOCKUP: TOP BAR + PORTRAIT + NAME + HEADLINE ONLY              */}
       {/* ========================================================================= */}
-      <div className="w-full min-h-[calc(100vh-80px)] flex flex-col items-center justify-center py-2">
+      <div className="w-full min-h-[calc(100svh-76px)] sm:min-h-[calc(100vh-84px)] flex flex-col items-center justify-center py-3 sm:py-2">
         <div 
-          className="relative w-[min(88vw,58vh,490px)] aspect-[660/800] mx-auto flex flex-col items-center justify-center group"
+          className="relative w-[min(86vw,52vh,490px)] sm:w-[min(84vw,56vh,490px)] lg:w-[min(88vw,58vh,490px)] aspect-[660/800] mx-auto flex flex-col items-center justify-center group"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           aria-label="Portrait with gentle particle dispersion on scroll"
@@ -259,12 +259,12 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
         </div>
 
         {/* Enlarged Name & Headline */}
-        <div className="relative z-30 w-full max-w-5xl mx-auto text-center px-4 -mt-12 sm:-mt-16 md:-mt-[72px]">
-          <div className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold not-italic tracking-tight text-white leading-tight mb-1.5">
+        <div className="relative z-30 w-full max-w-5xl mx-auto text-center px-2 sm:px-4 -mt-9 sm:-mt-16 md:-mt-[72px]">
+          <div className="font-display text-[clamp(1.375rem,6vw,3.375rem)] font-extrabold not-italic tracking-tight text-white leading-tight mb-1.5 whitespace-nowrap">
             Muhammad Anas Khan
           </div>
 
-          <h1 className="font-display text-xl sm:text-2xl md:text-3xl lg:text-[38px] font-bold text-white tracking-tight leading-[1.2] max-w-4xl mx-auto">
+          <h1 className="font-display text-[clamp(1.05rem,4.3vw,2.375rem)] font-bold text-white tracking-tight leading-[1.22] max-w-4xl mx-auto text-balance">
             I Help Businesses <span className="text-[#FF4D00]">Turn Data Into AI Solutions</span>
           </h1>
         </div>
@@ -273,15 +273,15 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
       {/* ========================================================================= */}
       {/* BELOW THE FOLD: SUPPORTING LINE & ACTION BUTTONS                          */}
       {/* ========================================================================= */}
-      <div className="w-full max-w-3xl mx-auto text-center px-4 pt-2 pb-6">
-        <p className="text-neutral-400 text-xs sm:text-sm font-normal max-w-xl mx-auto leading-relaxed mb-5">
+      <div className="w-full max-w-3xl mx-auto text-center px-2 sm:px-4 pt-3 sm:pt-2 pb-6">
+        <p className="text-neutral-400 text-[13px] sm:text-sm font-normal max-w-xl mx-auto leading-relaxed mb-5">
           Data analytics dashboards, machine learning models, and practical AI apps.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 max-w-sm sm:max-w-none mx-auto">
           <a
             href="#projects"
-            className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs sm:text-sm font-display font-bold px-5 py-2.5 sm:py-3 rounded-xl transition-all shadow-[0_0_20px_rgba(255,77,0,0.35)] hover:shadow-[0_0_25px_rgba(255,77,0,0.5)] flex items-center gap-2 cursor-pointer"
+            className="col-span-2 sm:col-span-1 justify-center bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs sm:text-sm font-display font-bold px-5 py-3 min-h-[44px] rounded-xl transition-all shadow-[0_0_20px_rgba(255,77,0,0.35)] hover:shadow-[0_0_25px_rgba(255,77,0,0.5)] flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span>View Projects</span>
             <ArrowDown size={14} />
@@ -289,7 +289,7 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
 
           <a
             href="#contact"
-            className="bg-[#121212] hover:bg-[#1A1A1A] text-white border border-[#2E2E2E] hover:border-neutral-400 text-xs sm:text-sm font-display font-semibold px-5 py-2.5 sm:py-3 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
+            className="justify-center bg-[#121212] hover:bg-[#1A1A1A] text-white border border-[#2E2E2E] hover:border-neutral-400 text-xs sm:text-sm font-display font-semibold px-4 sm:px-5 py-3 min-h-[44px] rounded-xl transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer group"
           >
             <span>Let's Talk</span>
             <ArrowUpRight size={15} className="text-[#FF4D00] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -299,7 +299,7 @@ export const InteractiveHeroPortrait: React.FC<InteractiveHeroPortraitProps> = (
             <button
               type="button"
               onClick={onOpenResume}
-              className="bg-[#141414] hover:bg-[#1C1C1C] text-neutral-300 hover:text-white border border-[#262626] hover:border-neutral-500 text-xs sm:text-sm font-display font-medium px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl transition-all flex items-center gap-2 cursor-pointer group"
+              className="justify-center bg-[#141414] hover:bg-[#1C1C1C] text-neutral-300 hover:text-white border border-[#262626] hover:border-neutral-500 text-xs sm:text-sm font-display font-medium px-4 sm:px-5 py-3 min-h-[44px] rounded-xl transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer group"
             >
               <Download size={14} className="text-[#FF4D00]" />
               <span>Resume</span>

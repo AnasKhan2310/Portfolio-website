@@ -18,23 +18,24 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   if (!isOpen || !project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-4xl bg-[#121212] border border-[#262626] rounded-xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-black/85 overflow-y-auto animate-fade-in">
+      <div className="relative w-full max-w-4xl bg-[#121212] border border-[#262626] rounded-xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92dvh]">
         
         {/* Top Header Bar */}
-        <div className="bg-[#1A1A1A] border-b border-[#2A2A2A] px-5 sm:px-7 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="text-[10px] font-mono font-bold tracking-widest uppercase bg-[#FF4D00]/15 text-[#FF4D00] border border-[#FF4D00]/30 px-2.5 py-1 rounded-sm">
+        <div className="bg-[#1A1A1A] border-b border-[#2A2A2A] px-4 sm:px-7 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="text-[10px] font-mono font-bold tracking-widest uppercase bg-[#FF4D00]/15 text-[#FF4D00] border border-[#FF4D00]/30 px-2.5 py-1 rounded-sm whitespace-nowrap">
               {project.category}
             </span>
-            <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider bg-[#222222] px-2.5 py-1 rounded-sm">
+            <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider bg-[#222222] px-2.5 py-1 rounded-sm truncate">
               {project.statusBadge}
             </span>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 rounded-md transition-colors cursor-pointer"
+            className="h-10 w-10 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors shrink-0 cursor-pointer"
             aria-label="Close Case Study"
           >
             <X size={20} />
@@ -42,7 +43,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         </div>
 
         {/* Scrollable Content Body */}
-        <div className="p-5 sm:p-8 overflow-y-auto space-y-8 text-neutral-300 font-sans">
+        <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8 text-neutral-300 font-sans">
           
           {/* Title & Overview */}
           <div>
@@ -54,13 +55,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
             </p>
 
             {/* Quick Action Links */}
-            <div className="flex flex-wrap items-center gap-3 mt-5 pt-4 border-t border-[#222222]">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-5 pt-4 border-t border-[#222222]">
               {project.liveDemoUrl && project.liveDemoUrl !== '#' && (
                 <a
                   href={project.liveDemoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-md transition-all flex items-center gap-2 shadow-sm"
+                  className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 min-h-[40px] rounded-md transition-all flex items-center gap-2 whitespace-nowrap shadow-sm"
                 >
                   <span>Live Application</span>
                   <ExternalLink size={13} />
@@ -74,7 +75,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                     onClose();
                     onOpenInteractivePreview(project.previewType!);
                   }}
-                  className="bg-[#242424] hover:bg-[#303030] text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-md transition-all border border-[#3A3A3A] flex items-center gap-2 cursor-pointer"
+                  className="bg-[#242424] hover:bg-[#303030] text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 min-h-[40px] rounded-md transition-all border border-[#3A3A3A] flex items-center gap-2 whitespace-nowrap cursor-pointer"
                 >
                   <BarChart3 size={14} className="text-[#FF4D00]" />
                   <span>Launch In-App Preview</span>
@@ -86,7 +87,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-[#1A1A1A] hover:bg-[#252525] text-neutral-300 hover:text-white text-xs font-mono font-semibold px-4 py-2 rounded-md transition-all border border-[#2D2D2D] flex items-center gap-2"
+                  className="bg-[#1A1A1A] hover:bg-[#252525] text-neutral-300 hover:text-white text-xs font-mono font-semibold px-4 py-2.5 min-h-[40px] rounded-md transition-all border border-[#2D2D2D] flex items-center gap-2 whitespace-nowrap"
                 >
                   <Github size={14} />
                   <span>View Repository</span>
@@ -221,13 +222,14 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         </div>
 
         {/* Footer Bar */}
-        <div className="bg-[#181818] border-t border-[#262626] px-5 sm:px-7 py-3.5 flex items-center justify-between text-xs text-neutral-400">
+        <div className="bg-[#181818] border-t border-[#262626] px-4 sm:px-7 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
           <span className="font-mono text-[11px]">
-            Muhammad Anas Khan • Portfolio Case Study
+            Muhammad Anas Khan • Case Study
           </span>
           <button
+            type="button"
             onClick={onClose}
-            className="bg-[#2A2A2A] hover:bg-[#383838] text-white px-4 py-1.5 rounded-md font-semibold transition-colors cursor-pointer"
+            className="bg-[#2A2A2A] hover:bg-[#383838] text-white px-4 py-2 min-h-[38px] rounded-md font-semibold transition-colors cursor-pointer"
           >
             Close
           </button>

@@ -115,22 +115,24 @@ EDUCATION:
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 overflow-y-auto animate-fade-in">
-      <div className="relative w-full max-w-4xl bg-[#141414] border border-[#2A2A2A] rounded-xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-black/85 overflow-y-auto animate-fade-in">
+      <div className="relative w-full max-w-4xl bg-[#141414] border border-[#2A2A2A] rounded-xl shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92dvh]">
         
         {/* Modal Top Bar */}
-        <div className="bg-[#1C1C1C] border-b border-[#2A2A2A] px-4 sm:px-6 py-3.5 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="h-3 w-3 rounded-full bg-[#FF4D00]" />
-            <h2 className="text-white font-display font-semibold text-sm sm:text-base tracking-[-0.02em]">
-              Curriculum Vitae: Muhammad Anas Khan
+        <div className="bg-[#1C1C1C] border-b border-[#2A2A2A] px-3.5 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="h-2.5 w-2.5 rounded-full bg-[#FF4D00] shrink-0" />
+            <h2 className="text-white font-display font-semibold text-sm sm:text-base tracking-[-0.02em] truncate">
+              <span className="sm:hidden">Resume</span>
+              <span className="hidden sm:inline">Curriculum Vitae: Muhammad Anas Khan</span>
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
+              type="button"
               onClick={handlePrint}
-              className="bg-[#2A2A2A] hover:bg-[#383838] text-white text-xs font-semibold px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 cursor-pointer"
+              className="bg-[#2A2A2A] hover:bg-[#383838] text-white text-xs font-semibold px-3 py-2 min-h-[38px] rounded-md transition-all flex items-center gap-1.5 cursor-pointer"
               title="Print or Save as PDF"
             >
               <Printer size={14} className="text-[#FF4D00]" />
@@ -138,8 +140,9 @@ EDUCATION:
             </button>
 
             <button
+              type="button"
               onClick={handleDownloadDoc}
-              className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs font-bold px-3.5 py-1.5 rounded-md transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
+              className="bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs font-bold px-3.5 py-2 min-h-[38px] rounded-md transition-all flex items-center gap-1.5 shadow-md cursor-pointer"
               title="Download text copy"
             >
               <Download size={14} />
@@ -147,8 +150,9 @@ EDUCATION:
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 rounded-md transition-colors ml-1 cursor-pointer"
+              className="h-10 w-10 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/10 rounded-md transition-colors cursor-pointer"
               aria-label="Close CV preview"
             >
               <X size={18} />
@@ -157,9 +161,9 @@ EDUCATION:
         </div>
 
         {/* Scrollable CV Document */}
-        <div className="p-4 sm:p-8 overflow-y-auto bg-neutral-900/60 text-white font-sans space-y-6">
+        <div className="p-3 sm:p-8 overflow-y-auto bg-neutral-900/60 text-white font-sans space-y-6">
           
-          <div id="printable-resume" className="bg-white text-neutral-900 p-6 sm:p-10 rounded-xl shadow-lg border border-neutral-200">
+          <div id="printable-resume" className="bg-white text-neutral-900 p-4 sm:p-10 rounded-xl shadow-lg border border-neutral-200">
             
             {/* Header */}
             <div className="border-b-2 border-[#FF4D00] pb-5">
@@ -228,9 +232,9 @@ EDUCATION:
               </h2>
               <div className="space-y-3">
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
                     <span className="font-bold text-xs sm:text-sm text-neutral-900">ZestFit: AI Fitness & Nutrition SaaS</span>
-                    <a href="https://zestfitmanagement.vercel.app/" target="_blank" rel="noreferrer" className="text-[11px] text-[#FF4D00] font-semibold hover:underline">Live SaaS ↗</a>
+                    <a href="https://zestfitmanagement.vercel.app/" target="_blank" rel="noreferrer" className="text-[11px] text-[#FF4D00] font-semibold hover:underline shrink-0">Live SaaS ↗</a>
                   </div>
                   <p className="text-xs text-neutral-600 mt-0.5">
                     Engineered full-stack subscription platform with dynamic AI routine generators, macro calculation, and central client tracking.
@@ -238,9 +242,9 @@ EDUCATION:
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
                     <span className="font-bold text-xs sm:text-sm text-neutral-900">MediScan AI: Clinical Document Intelligence</span>
-                    <a href="https://medi-scan-ai-theta.vercel.app/" target="_blank" rel="noreferrer" className="text-[11px] text-[#FF4D00] font-semibold hover:underline">Live AI App ↗</a>
+                    <a href="https://medi-scan-ai-theta.vercel.app/" target="_blank" rel="noreferrer" className="text-[11px] text-[#FF4D00] font-semibold hover:underline shrink-0">Live AI App ↗</a>
                   </div>
                   <p className="text-xs text-neutral-600 mt-0.5">
                     Clinical report OCR and biomarker extraction tool creating structured patient summaries and contextual Q&A.
@@ -248,9 +252,9 @@ EDUCATION:
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
                     <span className="font-bold text-xs sm:text-sm text-neutral-900">Executive BI & Sales Intelligence Dashboard</span>
-                    <a href="https://ecommerce-sales-dashboard-ten.vercel.app/" target="_blank" rel="noreferrer" className="text-[11px] text-[#FF4D00] font-semibold hover:underline">Live Dashboard ↗</a>
+                    <a href="https://ecommerce-sales-dashboard-ten.vercel.app/" target="_blank" rel="noreferrer" className="text-[11px] text-[#FF4D00] font-semibold hover:underline shrink-0">Live Dashboard ↗</a>
                   </div>
                   <p className="text-xs text-neutral-600 mt-0.5">
                     Analyzed £10.64M revenue and 524,000+ orders with Python data modeling, RFM customer segmentation, multi-country drill-downs, and dynamic exportable ledgers.
